@@ -23,7 +23,7 @@ function addOns(g, opts = {}) {
 function careers(g) { return Object.keys(T).filter(k => T[k].kind === 'career' && T[k].grades.includes(g)); }
 function gradeRange(k) {
   const gs = T[k].grades; if (gs.length === GKEYS.length) return '전 학년';
-  return gs.map(gname).join(' · ');
+  return gs.map(gname).join(', ');
 }
 
 
@@ -40,7 +40,7 @@ async function applyWith(summary) {
   let m = document.getElementById('applyModal');
   if (!m) { m = document.createElement('div'); m.id = 'applyModal'; m.className = 'modal'; document.body.appendChild(m); }
   m.innerHTML = `<div class="modal-box" role="dialog" aria-modal="true">
-    <h3>${ok ? '✅ 고른 구성이 복사됐어요' : '📸 이 화면을 캡처해 주세요'}</h3>
+    <h3>${ok ? '고른 구성이 복사됐어요' : '이 화면을 캡처해 주세요'}</h3>
     <ol class="modal-steps">
       <li>아래 <b>크몽에서 신청하기</b>를 눌러 주세요.</li>
       <li>크몽 <b>문의하기(채팅)</b>를 열고 ${ok ? '<b>붙여넣기</b> 해 주세요.' : '캡처한 화면을 보내 주세요.'}</li>
@@ -74,69 +74,24 @@ function initNavMenu() {
   window.addEventListener('resize', () => { if (window.innerWidth > 900) set(false); });
 }
 
-/* 접힌 '추가 검사' 구간은 앵커로 들어오면 자동으로 펼친다 */
-function openAddonOnHash() {
-  const f = document.getElementById('addonFold'); if (!f) return;
-  const open = () => { if (['#addon', '#calc'].includes(location.hash)) f.open = true; };
-  open(); window.addEventListener('hashchange', open);
-  document.querySelectorAll('a[href="#addon"], a[href="#calc"]').forEach(a => a.addEventListener('click', () => { f.open = true; }));
-}
-
 /* ---------- 메인 페이지 ---------- */
 function renderPlans() {
   const el = $('#plans'); if (!el) return;
   el.innerHTML = ['basic', 'deep', 'premium'].map(k => {
     const p = C.packages[k];
-    return `<article class="plan ${k === 'deep' ? 'best' : ''}">
-      ${k === 'deep' ? '<p class="plan-badge">가장 많이 찾는</p>' : ''}
-      <p class="plan-tag">${k === 'deep' ? p.name : p.tag + ' · ' + p.name}</p>
-      <h3>${p.title}</h3>
+    return `<article class="plan">
+      <p class="plan-tag">${p.tag}</p>
+      <h3>${p.name}</h3>
       <p class="plan-price">${won(p.price)}</p>
+      <p class="plan-title">${p.title}</p>
       <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
-      <a class="btn ${k === 'deep' ? '' : 'btn-line'} js-contact" href="#">신청하기</a>
+      <a class="btn js-contact" href="#">신청하기</a>
     </article>`;
   }).join('');
 }
 
-function renderGrade(g) {
-  $$('#gradeTabs .gtab').forEach(b => b.classList.toggle('on', b.dataset.g === g));
-  const gt = T[C.gradeTest[g]];
-  const adds = addOns(g), cars = careers(g);
-  const chip = k => `<a class="tchip" href="test.html?t=${k}">${T[k].short}</a>`;
-  $('#gradePanel').innerHTML = `
-    <div class="gp-cols">
-      <div><h4>온라인 기본 ${won(C.packages.basic.price)}</h4>
-        <ul class="gp-list"><li><b>STS 6요인 기질검사</b><span>${T.sts.who}</span></li>
-        <li><b>${gt.name}</b><span>${gt.who}</span></li>
-        ${T.sct.grades.includes(g) ? '<li><b>SCT 문장완성검사</b><span>후기 작성 시 무료</span></li>' : ''}</ul></div>
-      <div><h4>온라인 심화 ${won(C.packages.deep.price)} · 프리미엄 ${won(C.packages.premium.price)}</h4>
-        <ul class="gp-list"><li><b>JTCI 기질 및 성격검사</b><span>상세 해석보고서 포함</span></li>
-        <li><b>${gt.name}</b><span>${gt.who}</span></li>
-        <li><b>추가 검사 1개 무료</b><span>${adds.map(k => T[k].short).join(', ')} 중 선택</span></li>
-        ${cars.length ? `<li><b>프리미엄: 진로 옵션 1개 포함</b><span>${cars.map(k => T[k].short).join(', ')}</span></li>` : ''}
-        ${T.sct.grades.includes(g) ? '<li><b>SCT 문장완성검사</b><span>후기 작성 시 무료</span></li>' : ''}</ul></div>
-      <div><h4>더할 수 있는 검사</h4>
-        <div class="tchips">${adds.map(chip).join('')}</div>
-        ${cars.length ? `<h4 style="margin-top:14px">진로 옵션</h4><div class="tchips">${cars.map(chip).join('')}</div>` : '<p class="small-note">진로 옵션은 초등 2학년부터 가능해요.</p>'}
-      </div>
-    </div>`;
-}
-
-function addonRow(k) {
-  const t = T[k];
-  return `<a class="arow" href="test.html?t=${k}">
-    <div><b>${t.name}</b><small>${t.target}</small>
-    ${t.personalOnly || t.parentOnly ? '<em>보호자 구매 전용</em>' : ''}${k === 'blct' ? '<em>혼자 풀기 필수</em>' : ''}${k === 'pat' ? '<em>1~2학년 보호자 구매는 패키지에 포함</em>' : ''}</div>
-    <span class="aprice">+${won(t.price)}</span></a>`;
-}
-
-function renderAddons() {
-  const a = $('#addonList'); if (!a) return;
-  a.innerHTML = Object.keys(T).filter(k => T[k].kind === 'add').map(addonRow).join('');
-  $('#careerList').innerHTML = Object.keys(T).filter(k => T[k].kind === 'career').map(addonRow).join('');
-}
-
-/* 가격 계산 */
+/* 학년별 구성과 가격 */
+const info = k => `<a class="ci-more" href="test.html?t=${k}">설명</a>`;
 const calc = { g: 'high', pkg: 'basic', picks: new Set() };
 function renderCalc() {
   const gEl = $('#calcGrades'); if (!gEl) return;
@@ -145,15 +100,15 @@ function renderCalc() {
   const avail = [...addOns(calc.g, { group: calc.pkg === 'teacher' }), ...careers(calc.g)];
   [...calc.picks].forEach(k => { if (!avail.includes(k)) calc.picks.delete(k); });
   const core = coreTests(calc.g, calc.pkg);
-  const incRow = (name, sub, deepTag) => `<div class="ci inc${deepTag ? ' deep' : ''}"><span>✓</span><div class="ci-main"><b>${name}</b><small>${sub}</small></div><span class="ci-price">${deepTag ? '심화 포함' : '포함'}</span></div>`;
+  const incRow = (name, sub, deepTag) => `<div class="ci inc${deepTag ? ' deep' : ''}"><span></span><div class="ci-main"><b>${name}</b><small>${sub}</small></div><span class="ci-price">포함</span></div>`;
   const deep = calc.pkg === 'deep' || calc.pkg === 'premium';
   const prem = calc.pkg === 'premium';
   const sctOk = T.sct.grades.includes(calc.g);
   $('#calcList').innerHTML =
-    core.filter(k => k !== 'sct').map(k => incRow(T[k].name + (k === 'jtci' ? ' + 상세 해석보고서' : ''), k === 'jtci' ? 'STS 대신 기질과 성격을 함께 보는 검사' : '패키지 포함', k === 'jtci')).join('') +
-    (calc.pkg !== 'teacher' ? (sctOk ? incRow('SCT 문장완성검사', '후기 작성 시 무료 · 아이 속마음을 아이 말로 확인', deep) : `<div class="ci inc off"><span>–</span><div class="ci-main"><b>SCT 문장완성검사</b><small>글을 직접 써야 해서 3학년부터 가능해요</small></div><span class="ci-price">해당 없음</span></div>`) : '') +
-    (deep ? incRow('추가 검사 1개 무료', '아래 추가 검사 중 하나를 고르면 1개 가격이 빠져요', true) + incRow('크몽 메시지 Q&A', `리포트 받은 뒤 ${prem ? 14 : 7}일 동안 질문할 수 있어요`, true) + incRow('공부·학원 로드맵', '학원·과외 고르는 기준, 수업 방식, 문제집·과제 분량', true) + (prem ? incRow('진로 옵션 1개 포함', '아래 진로 옵션 중 하나를 고르면 1개 가격이 빠져요', true) + incRow('심층 고민 3개 답변', '사전 설문에 적어 주신 고민을 따로 정리해 드려요', true) : '') : '') +
-    avail.map(k => `<label class="ci"><input type="checkbox" data-k="${k}" ${calc.picks.has(k) ? 'checked' : ''}><div class="ci-main"><b>${T[k].name}</b><small>${T[k].kind === 'career' ? '진로 옵션' : '추가 검사'}${T[k].personalOnly || T[k].parentOnly ? ' · 보호자 구매 전용' : ''}</small></div><span class="ci-price">+${won(T[k].price)}</span></label>`).join('');
+    core.filter(k => k !== 'sct').map(k => incRow(T[k].name + (k === 'jtci' ? ' + 상세 해석보고서' : ''), `응답: ${T[k].who} ${info(k)}`, k === 'jtci')).join('') +
+    (calc.pkg !== 'teacher' ? (sctOk ? incRow('SCT 문장완성검사', `후기 작성 시 무료 ${info('sct')}`) : `<div class="ci inc off"><span></span><div class="ci-main"><b>SCT 문장완성검사</b><small>글을 직접 써야 해서 3학년부터 가능해요</small></div><span class="ci-price">해당 없음</span></div>`) : '') +
+    (deep ? incRow('추가 검사 1개 무료', '아래 추가 검사 중 하나를 고르면 1개 가격이 빠져요', true) + (prem ? incRow('진로 옵션 1개 포함', '아래 진로 옵션 중 하나를 고르면 1개 가격이 빠져요', true) : '') : '') +
+    avail.map(k => `<label class="ci"><input type="checkbox" data-k="${k}" ${calc.picks.has(k) ? 'checked' : ''}><div class="ci-main"><b>${T[k].name}</b><small>${T[k].kind === 'career' ? '진로 옵션' : '추가 검사'}${T[k].personalOnly || T[k].parentOnly ? ', 보호자 구매 전용' : ''}${k === 'blct' ? ', 혼자 풀기 필수' : ''} ${info(k)}</small></div><span class="ci-price">+${won(T[k].price)}</span></label>`).join('');
   sumCalc();
 }
 function sumCalc() {
@@ -195,38 +150,26 @@ function wireCalc() {
   });
 }
 
-function renderTestChips(el) {
-  if (!el) return;
-  const order = ['sts', 'jtci', 'esra', 'pat', 'amt', 'mlst', 'rs', 'kbasc', 'blct', 'kicsl', 'holland', 'sct'];
-  el.innerHTML = order.map(k => `<a class="tchip" href="test.html?t=${k}">${T[k].short}</a>`).join('');
-}
-
 function renderTestCards(el) {
   if (!el) return;
   const order = ['sts', 'jtci', 'esra', 'pat', 'amt', 'mlst', 'rs', 'kbasc', 'blct', 'kicsl', 'holland', 'sct'];
   const kindLabel = { core: '패키지 기질검사', grade: '학년별 학습 검사', add: '추가 검사', career: '진로 옵션', free: '후기 작성 시 무료' };
   el.innerHTML = order.map(k => {
     const t = T[k];
-    const label = k === 'pat' ? '1~2학년 학습 검사 · 추가 검사' : kindLabel[t.kind];
+    const plus = t.kind === 'add' || t.kind === 'career' ? ` +${won(t.price)}` : '';
+    const label = (k === 'pat' ? '초등 1~2학년은 패키지 포함, 다른 학년은 추가 검사' : kindLabel[t.kind]) + plus;
     return `<a class="tcard" href="test.html?t=${k}">
-      <span class="tkind k-${t.kind}">${label}</span>
+      <span class="tkind">${label}</span>
       <b>${t.name}</b>
       <small>${t.target}</small>
       <p>${t.desc.split('.')[0]}.</p>
-      <span class="tmore">${t.samples.length ? '샘플 결과지 보기 →' : '자세히 보기 →'}</span>
+      <span class="tmore">${t.samples.length ? '샘플 결과지 보기' : '자세히 보기'}</span>
     </a>`;
   }).join('');
 }
 
 function initMain() {
   renderPlans();
-  const tabs = $('#gradeTabs');
-  if (tabs) {
-    tabs.innerHTML = GKEYS.map(g => `<button class="gtab" data-g="${g}"><span>${C.grades[g].icon}</span>${gname(g)}</button>`).join('');
-    tabs.addEventListener('click', e => { const b = e.target.closest('.gtab'); if (b) renderGrade(b.dataset.g); });
-    renderGrade('pre');
-  }
-  renderAddons();
   renderCalc(); wireCalc();
   $$('[data-tpkg-price]').forEach(e => e.textContent = won(C.teacherPkg.price));
   const tl = $('#tpkgItems'); if (tl) tl.innerHTML = C.teacherPkg.items.map(i => `<li>${i}</li>`).join('');
@@ -234,12 +177,10 @@ function initMain() {
   $$('[data-group-min]').forEach(e => e.textContent = C.group.min);
   $$('[data-group-quote]').forEach(e => e.textContent = C.group.quoteFrom);
   renderTestCards($('#testCards'));
-  renderTestChips($('#testChips'));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof PAGE === 'undefined') initMain();
   wireLinks();
   initNavMenu();
-  openAddonOnHash();
 });

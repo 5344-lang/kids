@@ -11,12 +11,12 @@ const KIDS_CONFIG = {
 
   // 학년 구분
   grades: {
-    pre:  { label: '입학 전',   sub: '만 5~7세',   icon: '🐣' },
-    low:  { label: '초등 1~2학년', sub: '저학년',   icon: '🎒' },
-    mid:  { label: '초등 3학년', sub: '중간 학년', icon: '✏️' },
-    high: { label: '초등 4~6학년', sub: '고학년',   icon: '📚' },
-    ms:   { label: '중학생',     sub: '',          icon: '🧭' },
-    hs:   { label: '고등학생',   sub: '',          icon: '🎓' },
+    pre:  { label: '입학 전',   sub: '만 5~7세' },
+    low:  { label: '초등 1~2학년', sub: '저학년' },
+    mid:  { label: '초등 3학년', sub: '중간 학년' },
+    high: { label: '초등 4~6학년', sub: '고학년' },
+    ms:   { label: '중학생',     sub: '' },
+    hs:   { label: '고등학생',   sub: '' },
   },
 
   // 패키지
@@ -25,18 +25,18 @@ const KIDS_CONFIG = {
       name: '온라인 기본', price: 45000, short: '기본',
       title: '우리 아이 공부 성향 리포트',
       tag: '처음 점검하는 분께',
-      items: ['STS 6요인 기질검사', '학년별 학습 검사 1개', '공부 성향 리포트 PDF (강점 · 공부 방법 · 4주 학습 가이드)', 'SCT 문장완성검사 (3학년 이상, 후기 작성 시 무료)'],
+      items: ['STS 6요인 기질검사', '학년별 학습 검사 1개', '공부 성향 리포트 PDF (강점, 공부 방법, 4주 학습 가이드)', 'SCT 문장완성검사 (3학년 이상, 후기 작성 시 무료)'],
     },
     deep: {
       name: '온라인 심화', price: 79000, short: '심화',
-      title: '맞춤 공부 · 학원 로드맵',
-      tag: '가장 많이 찾는',
+      title: '아이에게 맞는 공부·학원 로드맵',
+      tag: '가장 많이 찾는 구성',
       items: ['JTCI 기질 및 성격검사 + 상세 해석보고서', '학년별 학습 검사 1개', '추가 검사 1개 무료 선택', '공부·학원 로드맵 리포트 PDF (학원·과외 고르는 기준, 수업 방식, 문제집·과제 분량)', '크몽 메시지 Q&A (리포트 받은 뒤 7일)', 'SCT 문장완성검사 (3학년 이상, 후기 작성 시 무료)'],
     },
     premium: {
       name: '온라인 프리미엄', price: 109000, short: '프리미엄',
-      title: '로드맵 + 진로 + 고민 해결',
-      tag: '진로까지 한 번에',
+      title: '로드맵에 진로와 고민 답변까지',
+      tag: '진로도 궁금한 분께',
       items: ['심화 패키지 전체', '진로 옵션 1개 포함 (KICS-L 또는 홀랜드)', '심층 고민 3개 답변 (해석지에 따로 정리)', '진로 방향 1쪽 추가', '크몽 메시지 Q&A (리포트 받은 뒤 14일)'],
     },
   },
@@ -45,7 +45,7 @@ const KIDS_CONFIG = {
   analysis: {
     packages: [
       { name: '기본', title: '결과지 1종 쉬운 해석', price: 29000, items: ['결과지 1종을 쉬운 말로 풀이', '강점과 지치기 쉬운 지점', '집에서 해 볼 공부 방법 3가지'] },
-      { name: '통합', title: '결과지 2~3종 통합 해석', price: 49000, items: ['결과지 2~3종을 엮어 하나의 그림으로', '검사끼리 맞는 부분과 다른 부분 설명', '4주 학습 가이드'], best: true },
+      { name: '통합', title: '결과지 2~3종 통합 해석', price: 49000, items: ['결과지 2~3종을 함께 놓고 풀이', '검사끼리 맞는 부분과 다른 부분 설명', '4주 학습 가이드'], best: true },
       { name: '로드맵', title: '통합 해석 + 공부·학원 로드맵', price: 79000, items: ['통합 해석 전체', '공부·학원 로드맵 (학원·과외 고르는 기준, 수업 방식, 문제집·과제 분량)', '크몽 메시지 Q&A (리포트 받은 뒤 7일)'] },
     ],
     accepted: [
@@ -89,7 +89,7 @@ const KIDS_CONFIG = {
       desc: '타고난 반응 방식(기질)과 자라면서 다듬어지는 성격을 함께 봅니다. 아이가 어떤 상황에서 힘을 내고, 어떤 상황에서 쉽게 지치는지 이해하는 데 가장 기본이 되는 검사예요.',
       forWho: ['아이 성향을 깊이 이해하고 싶을 때', '형제·남매가 너무 달라서 대하는 법이 고민일 때', '칭찬·훈육 방법을 아이에게 맞추고 싶을 때'],
       samples: [['유아용 샘플','samples/jtci-preschool.pdf'],['아동용 샘플','samples/jtci-child.pdf'],['청소년용 샘플','samples/jtci-teen.pdf']],
-      note: '온라인 심화 패키지에 포함되며, 상세 해석보고서가 함께 나옵니다.',
+      note: '상세 해석보고서가 함께 나옵니다.',
     },
     sts: {
       name: 'STS 6요인 기질검사', short: 'STS', kind: 'core', price: null,
@@ -102,7 +102,7 @@ const KIDS_CONFIG = {
       desc: '여섯 가지 기질 요인으로 아이의 타고난 반응 경향을 봅니다. 문항이 짧아 부담 없이 시작하기 좋아요.',
       forWho: ['처음으로 아이 성향을 점검해 보고 싶을 때', '집중·감정 조절의 바탕이 궁금할 때'],
       samples: [['영아용 샘플', S+'resultSample/STS_CO_PG_I_Sample.pdf'],['유아용 샘플', S+'resultSample/STS_CO_PG_T_Sample.pdf']],
-      note: '온라인 기본 패키지에 포함됩니다.',
+      note: '',
     },
     esra: {
       name: 'ESRA 초등학교 준비도 검사', short: 'ESRA', kind: 'grade', price: 14000,
@@ -113,7 +113,7 @@ const KIDS_CONFIG = {
       desc: '초등학교 입학을 앞두고 학습과 학교생활에 필요한 준비가 어느 정도 되어 있는지 봅니다. 부족한 영역은 입학 전에 집에서 채울 활동으로 연결해 드려요.',
       forWho: ['입학 전 무엇을 준비해야 할지 막막할 때', '또래보다 늦은 것 같아 걱정될 때'],
       samples: [['부모보고 샘플', S+'resultSample/ESRA_sample(%EB%B6%80%EB%AA%A8%EB%B3%B4%EA%B3%A0)_20250216103034.pdf']],
-      note: '입학 전 아이의 패키지 학습 검사입니다.',
+      note: '',
     },
     pat: {
       name: 'PAT-2 부모양육태도검사', short: 'PAT-2', kind: 'add', price: 15000, parentOnly: true,
@@ -124,7 +124,7 @@ const KIDS_CONFIG = {
       desc: '아이를 대하는 나의 양육·지도 방식을 점검합니다. 저학년의 공부 습관은 부모님이 어떻게 지도하느냐에 크게 좌우되기 때문에, 1~2학년은 이 검사를 패키지 학습 검사로 씁니다.',
       forWho: ['숙제 시간마다 아이와 부딪힐 때', '내 지도 방식이 아이에게 맞는지 궁금할 때'],
       samples: [['부모용 샘플', S+'mailImg/inpsyt-img/download/2025/250318%20PAT-2%20%EB%B6%80%EB%AA%A8%EC%9A%A9%20%EC%83%98%ED%94%8C.pdf'],['자녀용 샘플', S+'mailImg/inpsyt-img/download/2025/250318%20PAT-2%20%EC%9E%90%EB%85%80%EC%9A%A9%20%EC%83%98%ED%94%8C.pdf']],
-      note: '보호자 구매에서 초등 1~2학년은 패키지에 포함, 다른 학년은 추가 검사로 고를 수 있어요. 학원·선생님 구매에는 포함되지 않습니다.',
+      note: '학원·선생님 구매에는 포함되지 않습니다.',
     },
     amt: {
       name: 'AMT 학업동기검사', short: 'AMT', kind: 'grade', price: 9000,
@@ -146,7 +146,7 @@ const KIDS_CONFIG = {
       desc: '공부하는 습관과 방법을 성격·동기·정서·행동 네 방향에서 봅니다. 열심히 하는데 성적이 안 오르는 이유를 찾을 때 가장 많이 쓰는 검사예요.',
       forWho: ['책상에 오래 앉아 있는데 성과가 없을 때', '자기주도 학습 습관을 잡아 주고 싶을 때', '학원·과외에서 학생 지도 방향을 잡을 때'],
       samples: [['초등용 샘플', S+'resultSample/MLST2_CO_SG_E.pdf'],['청소년용 샘플', S+'resultSample/MLST2_CO_SG_A.pdf']],
-      note: '초등 4학년 이상의 패키지 학습 검사입니다.',
+      note: '',
     },
     rs: {
       name: 'RS 회복탄력성 검사', short: 'RS', kind: 'add', price: 12000,
@@ -157,7 +157,7 @@ const KIDS_CONFIG = {
       desc: '속상하거나 실패한 뒤 다시 일어서는 마음의 힘을 봅니다. 결과에 맞춰 생활 속에서 해 볼 활동을 함께 안내해 드려요.',
       forWho: ['작은 실수에도 크게 속상해할 때', '친구 관계나 시험에서 쉽게 무너질 때'],
       samples: [['결과지 샘플', S+'resultSample/RS_CO_SG_CA_Sample.pdf']],
-      note: '추가 검사',
+      note: '',
     },
     kbasc: {
       name: 'K·BASC-3 정서·행동 평가 (부모보고)', short: 'K·BASC-3', kind: 'add', price: 15000, personalOnly: true,
@@ -187,10 +187,10 @@ const KIDS_CONFIG = {
       grades: ['low','mid'],
       target: '초등 2~3학년', who: '학생 본인', time: '약 20분 · 73문항',
       what: ['24가지 성격강점 중 아이의 대표강점'],
-      desc: '호기심, 감사, 리더십처럼 아이가 이미 가진 좋은 성품을 찾아 줍니다. 아직 직업을 고르기 이른 저학년에게 맞는 진로 첫걸음이에요.',
+      desc: '호기심, 감사, 리더십처럼 아이가 이미 가진 좋은 성품을 찾아 줍니다. 아직 직업을 고르기 이른 저학년에게 맞는 진로 검사예요.',
       forWho: ['아이가 잘하는 것을 칭찬해 주고 싶은데 막연할 때', '진로 이야기를 가볍게 시작하고 싶을 때'],
       samples: [['결과지 샘플', S+'resultSample/KICSL_EX_SG_Sample.pdf']],
-      note: '진로 옵션 (초등 2~3학년)',
+      note: '',
     },
     holland: {
       name: 'Holland® 홀랜드 진로검사', short: '홀랜드', kind: 'career', price: 15000,

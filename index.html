@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261127i">
+<link rel="stylesheet" href="css/style.css?v=20261229b">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
       <a href="#group">선생님용</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-sm btn-quiz" href="quiz.html">맞춤 추천</a>
+      <a class="btn btn-sm btn-quiz" href="#reco">맞춤 추천</a>
       <a class="btn btn-sm js-contact" href="#">신청하기</a>
       <button class="nav-burger" id="navBurger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     </div>
@@ -37,7 +37,6 @@
     <a href="tests.html">검사 소개</a>
     <a href="analysis.html">결과지 분석</a>
     <a href="index.html#group">학원·선생님용</a>
-    <a href="quiz.html">1분 맞춤 추천</a>
     <a class="js-main" href="#">똑심마인드 (아이 기질·부모 양육태도)</a>
     <a class="btn js-contact nav-menu-cta" href="#">크몽에서 신청하기</a>
   </div>
@@ -46,59 +45,33 @@
 
 <main id="top">
 
-<!-- HERO -->
+<!-- 첫 화면: 소개 + 추천 질문 -->
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="eyebrow">온라인 학습습관 검사 · 해석</p>
-      <h1>열심히 하는데 왜 안 될까?<br><span class="hl">공부법은 아이마다 달라요</span></h1>
-      <p class="lead">타고난 기질과 지금의 공부 습관을 표준화된 검사로 확인하고, 아이에게 맞는 공부 방법을 쉬운 말로 정리한 해석지를 보내 드립니다. 전국 어디서나 휴대폰으로 진행해요.</p>
-      <div class="hero-cta">
-        <a class="btn btn-big" href="#reco">학부모 · 1분 맞춤 추천</a>
-        <a class="btn btn-ghost" href="#group">학원·선생님용 보기</a>
-      </div>
-      <ul class="chips">
-        <li>100% 온라인</li>
-        <li>학원·선생님 단체 구매</li>
-        <li>강점부터 쓰는 해석지</li>
-      </ul>
+      <h1>아이 공부 습관을 검사하고, 맞는 공부 방법을 해석지로 보내 드려요</h1>
+      <p class="lead">만 5세부터 고등학생까지, 집에서 휴대폰으로 검사합니다. 45,000원부터예요.</p>
+      <p class="hero-link"><a href="#price">패키지와 가격 보기</a></p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="card-float c1"><span class="ic">🌱</span><b>기질</b><small>타고난 반응 방식</small></div>
-      <div class="card-float c2"><span class="ic">📚</span><b>학습</b><small>동기 · 습관 · 전략</small></div>
-      <div class="card-float c3"><span class="ic">🧭</span><b>공부 방법</b><small>집·수업에서 바로 쓰는</small></div>
-      <div class="blob"></div>
+    <div class="hero-quiz" id="reco">
+      <div class="qbar"><i id="qbar"></i></div>
+      <div class="qcard" id="quiz"></div>
+      <p class="small-note">추천은 참고용이에요. 신청 후 사전 설문을 보고 검사를 정합니다.</p>
     </div>
   </div>
 </section>
 
-<!-- RECO -->
-<section id="reco" class="reco">
-  <div class="wrap quiz-wrap">
-    <p class="eyebrow">1분 맞춤 추천</p>
-    <h2 class="reco-title">몇 가지만 답하면 딱 맞는 구성을 알려 드려요</h2>
-    <div class="qbar"><i id="qbar"></i></div>
-    <div class="qcard" id="quiz"></div>
-    <p class="small-note center">추천은 참고용이에요. 신청 후 사전 질문지를 보고 최종으로 정해요. · <a href="#price">패키지 바로 보기 →</a></p>
-  </div>
-</section>
-
-<!-- WHY -->
-
-
-
-
-
-
+<!-- 고민과 검사 -->
 <section class="why">
   <div class="wrap">
-    <h2 class="sec-title">이런 고민이 있다면</h2>
-    <div class="grid3">
-      <div class="worry">"책상에 오래 앉아 있는데 성적이 그대로예요." <small>— 초4 학부모</small></div>
-      <div class="worry">"공부는 하는데 뭘 어떻게 해야 할지 모르겠어요." <small>— 중1 학생</small></div>
-      <div class="worry">"학생마다 다르게 지도하고 싶은데 기준이 없어요." <small>— 학원 선생님</small></div>
-    </div>
-    <p class="why-note">같은 "공부를 안 한다"도 이유가 다릅니다. 자신감이 없는 아이, 방법을 모르는 아이, 집중이 금방 흩어지는 아이는 도와주는 방법부터 달라야 합니다.</p>
+    <h2 class="sec-title">이런 고민에는 이 검사를 씁니다</h2>
+    <dl class="rows">
+      <div><dt>책상에 오래 앉아 있는데 성적이 그대로예요</dt><dd><a href="test.html?t=mlst">MLST-II 학습전략검사</a>로 공부하는 습관과 방법을 봅니다. 초등 4학년부터 받을 수 있어요.</dd></div>
+      <div><dt>"난 못해"라는 말을 자주 하고 금방 포기해요</dt><dd><a href="test.html?t=amt">AMT 학업동기검사</a>로 공부 자신감과 틀렸을 때 다시 해 보려는 힘을 봅니다. 초등학생용이에요.</dd></div>
+      <div><dt>숙제 시간마다 아이와 부딪혀요</dt><dd><a href="test.html?t=pat">PAT-2 부모양육태도검사</a>로 보호자의 지도 방식을 점검합니다.</dd></div>
+      <div><dt>학생마다 다르게 지도하고 싶은데 기준이 없어요</dt><dd>학업 검사만 하는 <a href="#group">선생님용 학습 점검</a>이 있습니다.</dd></div>
+      <div><dt>이미 받은 결과지가 있는데 무슨 뜻인지 모르겠어요</dt><dd>새로 검사하지 않고 <a href="analysis.html">결과지 분석</a>만 받으실 수 있어요. 29,000원부터입니다.</dd></div>
+    </dl>
   </div>
 </section>
 <!-- PACKAGES -->
@@ -107,37 +80,16 @@
     <h2 class="sec-title">패키지</h2>
     <div class="plans" id="plans"></div>
 
-    <div class="gtable-wrap">
-      <h3 class="sub-title">학년별로 들어가는 검사</h3>
-      <p class="calc-sub">학년을 누르면 패키지에 들어가는 검사가 보여요.</p>
-      <div class="grade-tabs" id="gradeTabs"></div>
-      <div class="grade-panel" id="gradePanel"></div>
-    </div>
-  </div>
-</section>
-<!-- ADD-ON -->
-<section id="addon" class="addon">
-  <div class="wrap">
-    <details class="addon-fold" id="addonFold">
-      <summary><b>추가 검사 · 진로 옵션 · 가격 계산기</b><span>패키지에 검사를 더하고 싶다면 펼쳐 보세요</span></summary>
-    <h2 class="sec-title">추가 검사</h2>
-    <p class="sec-sub">패키지에 원하는 검사를 더할 수 있어요. 적힌 가격만큼 더해집니다. 심화·프리미엄 패키지는 이 중 1개를 무료로 고를 수 있어요.</p>
-    <div class="addon-list" id="addonList"></div>
-
-    <h2 class="sec-title career-title">진로 옵션</h2>
-    <p class="sec-sub">진로가 궁금하다면 진로 검사를 더하세요. 해석지에 학습 결과와 엮은 "진로 방향" 1쪽이 붙습니다. 프리미엄 패키지는 1개가 포함돼요.</p>
-    <div class="addon-list" id="careerList"></div>
-
     <div class="calc" id="calc">
-      <h3>가격 계산</h3>
+      <span id="addon"></span>
+      <h3>학년별 구성과 가격</h3>
+      <p class="calc-sub">학년과 패키지를 고르면 들어가는 검사가 보입니다. 더하고 싶은 검사를 누르면 금액이 바로 바뀌어요.</p>
       <div class="calc-row"><span>학년</span><div class="calc-grades" id="calcGrades"></div></div>
       <div class="calc-row"><span>패키지</span><div class="calc-grades" id="calcPkgs"></div></div>
       <div class="calc-list" id="calcList"></div>
       <div class="calc-total"><span id="calcBreak"></span><strong id="calcSum">0원</strong></div>
       <div class="hero-cta calc-apply"><button class="btn btn-big" id="calcApply">이 구성으로 신청하기</button></div>
-      <p class="small-note">신청 후 사전 설문을 보고 검사를 최종으로 정합니다. 바뀌는 경우 미리 연락드려요.</p>
     </div>
-    </details>
   </div>
 </section>
 <!-- FLOW -->
@@ -146,43 +98,31 @@
     <h2 class="sec-title">진행 과정</h2>
     <ol class="steps">
       <li><span class="n">1</span><b>신청·사전 설문</b><p>휴대폰으로 5분이면 끝나는 체크형 설문에 아이의 평소 모습을 알려 주세요.</p></li>
-      <li><span class="n">2</span><b>검사 확정</b><p>설문을 보고 학년과 고민에 맞는 검사를 정해 안내드립니다.</p></li>
+      <li><span class="n">2</span><b>검사 확정</b><p>설문을 보고 검사를 최종으로 정합니다. 고르신 구성에서 바뀌면 미리 연락드려요.</p></li>
       <li><span class="n">3</span><b>온라인 검사</b><p>검사 링크를 보내 드립니다. 집에서 휴대폰이나 PC로 하시면 됩니다.</p></li>
-      <li><span class="n">4</span><b>종합해석지</b><p>검사 완료 후 2~3일 안에 결과지 원본과 종합해석지를 PDF로 보내 드립니다.</p></li>
-      <li><span class="n">5</span><b>메시지 Q&amp;A</b><p>심화·프리미엄은 리포트를 받은 뒤 크몽 메시지로 궁금한 점을 물어보실 수 있어요.</p></li>
+      <li><span class="n">4</span><b>종합해석지</b><p>검사가 모두 끝나고 2~3일 안에 결과지 원본과 종합해석지를 PDF로 보내 드립니다. <a href="report.html">해석지 미리보기</a></p></li>
     </ol>
-  </div>
-</section>
-<!-- ANALYSIS BAND -->
-<section class="ana-band">
-  <div class="wrap quiz-cta-in">
-    <div>
-      <h2>이미 받은 검사 결과지가 있다면</h2>
-      <p>학교·센터·학원에서 받은 웩슬러, TCI, MLST 결과지를 쉬운 말과 공부 방법으로 풀어 드려요. 29,000원부터.</p>
-    </div>
-    <a class="btn btn-big" href="analysis.html">결과지 분석 보기</a>
   </div>
 </section>
 <!-- GROUP -->
 <section id="group" class="group">
   <div class="wrap">
-    <h2 class="sec-title">학원 · 공부방 · 과외 선생님 단체 구매</h2>
+    <h2 class="sec-title">학원·공부방·과외 선생님 단체 구매</h2>
     <div class="group-in">
       <div class="group-card">
-        <p class="plan-tag light">학업 검사만 · 기질·정서 검사 없음</p>
-        <h3 class="group-h">선생님용 학습 점검 <span data-tpkg-price></span><small> / 1명</small></h3>
+        <h3 class="group-h">선생님용 학습 점검 <span data-tpkg-price></span><small>1명 기준</small></h3>
         <ul id="tpkgItems"></ul>
         <p class="group-rate"><b data-group-rate></b> 할인</p>
-        <p class="group-cond"><span data-group-min></span>명 이상 구매 시 · <span data-group-quote></span>명 이상은 따로 견적</p>
+        <p class="group-cond"><span data-group-min></span>명 이상 구매할 때, <span data-group-quote></span>명 이상은 따로 견적</p>
         <p class="group-cond">추가: BLCT 기초학습역량(초4~), 진로 옵션(KICS-L·홀랜드)</p>
-        <a class="btn" href="quiz.html">선생님용 추천 받기</a>
+        <a class="btn js-contact" href="#">단체 구매 문의하기</a>
       </div>
       <div class="group-note">
-        <b>단체 구매 전 꼭 확인해 주세요</b>
+        <b>단체 구매 전에 확인해 주세요</b>
         <ol>
           <li>만 14세 미만 학생은 <b>보호자 동의서</b>가 있어야 검사를 진행할 수 있어요. 동의서 양식을 보내 드리면 학원에서 받아 주세요.</li>
           <li>결과는 학생 지도를 위한 교육 자료로만 써 주세요. 학생·보호자에게도 결과를 함께 보내 드립니다.</li>
-          <li>선생님용은 학업 검사만 진행해요. 입학 전 ESRA, 초등 1~3학년 AMT 학업동기, 4학년 이상 MLST-II 학습전략이 들어가요.</li>
+          <li>학업 검사만 하고 기질·정서 검사는 없어요. 입학 전은 ESRA, 초등 1~3학년은 AMT, 4학년 이상은 MLST-II입니다.</li>
           <li>BLCT는 학생이 혼자 풀어야 하는 검사라 실시 환경을 꼭 지켜 주세요.</li>
         </ol>
       </div>
@@ -190,61 +130,17 @@
   </div>
 </section>
 
-<!-- TESTS -->
-<section id="tests" class="tests-sec">
+<!-- 알아 두실 점 -->
+<section class="promise" id="faq">
   <div class="wrap">
-    <h2 class="sec-title">검사 소개</h2>
-    <p class="sec-sub">검사 이름을 누르면 대상, 소요 시간, 보는 것, 샘플 결과지를 볼 수 있어요.</p>
-    <div class="test-chips" id="testChips"></div>
-    <div class="hero-cta" style="justify-content:center;margin-top:26px"><a class="btn btn-line" href="tests.html">검사 전체 소개 보기</a></div>
-  </div>
-</section>
-
-<!-- REPORT (요약) -->
-<section class="ana-band report-band">
-  <div class="wrap quiz-cta-in">
-    <div>
-      <h2>해석지는 강점부터 씁니다</h2>
-      <p>한눈에 보는 결과 · 검사별 풀이 · 종합 해석 · 4주 학습 가이드 · 공부·학원 로드맵(심화부터)을 PDF로 보내 드려요.</p>
-    </div>
-    <a class="btn btn-big" href="report.html">해석지 미리보기</a>
-  </div>
-</section>
-
-<!-- PROMISE -->
-<section class="promise">
-  <div class="wrap">
-    <h2 class="sec-title">약속드리는 것</h2>
-    <div class="grid3">
-      <div class="pcard"><b>진단이 아닌 교육</b><p>교육적 학습 코칭입니다. 의료적 진단이나 임상 심리평가를 대신하지 않으며, 필요해 보이면 전문 기관을 안내해 드립니다.</p></div>
-      <div class="pcard"><b>표준화된 검사</b><p>인싸이트 등 출판사의 정식 온라인 검사만 씁니다. 검사지를 인쇄하거나 복사해 쓰지 않습니다.</p></div>
-      <div class="pcard"><b>정보 보호</b><p>만 14세 미만은 보호자 동의를 받고, 자료는 서비스 종료 후 1년이 지나면 파기합니다.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="faq">
-  <div class="wrap">
-    <h2 class="sec-title">자주 묻는 질문</h2>
-    <details><summary>몇 살부터 받을 수 있나요?</summary><p>만 5세(입학 전)부터 고등학생까지 가능합니다. 학년에 따라 쓰는 검사가 달라집니다.</p></details>
-    <details><summary>아이가 검사를 싫어하면 어떡하죠?</summary><p>저학년은 보호자 응답형 검사가 중심이라 아이가 직접 풀 문항이 많지 않습니다. 고학년 검사도 대부분 20~40분이면 끝나요.</p></details>
-    <details><summary>기본·심화·프리미엄은 뭐가 다른가요?</summary><p>기본은 짧은 기질검사(STS)와 학습 검사로 공부 성향 리포트를 드려요. 심화는 기질과 성격을 함께 보는 JTCI와 추가 검사 1개로 공부·학원 로드맵까지 드리고, 메시지로 질문하실 수 있어요. 프리미엄은 여기에 진로 검사 1개와 심층 고민 3개 답변이 더해집니다.</p></details>
-    <details><summary>결과는 언제 받나요?</summary><p>모든 검사가 끝난 뒤 2~3일 안에 결과지 원본과 종합해석지를 PDF로 보내 드립니다.</p></details>
-    <details><summary>SCT는 정말 무료인가요?</summary><p>네. 후기 작성을 약속해 주시면 3학년 이상 아이에게 SCT 문장완성검사를 무료로 함께 해 드립니다.</p></details>
-    <details><summary>통화 상담도 되나요?</summary><p>온라인으로만 진행하고, 상담은 크몽 메시지 Q&amp;A로 드려요. 시간 맞추실 필요 없이 편할 때 물어보시면 됩니다.</p></details>
-    <details><summary>이미 받은 검사 결과지만 해석받을 수 있나요?</summary><p>네. 학교·센터·학원에서 받은 결과지는 <a href="analysis.html">결과지 분석</a> 상품으로 해석해 드려요.</p></details>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="wrap cta-in">
-    <h2>우리 아이에게 맞는 공부법, 함께 찾아볼까요?</h2>
-    <div class="hero-cta center">
-      <a class="btn btn-big js-contact" href="#">신청하기</a>
-      <a class="btn btn-line" href="quiz.html">맞춤 추천 먼저 받기</a>
-    </div>
+    <h2 class="sec-title">신청 전에 알아 두실 점</h2>
+    <dl class="rows">
+      <div><dt>진단이 아니라 교육 자료입니다</dt><dd>의료적 진단이나 임상 심리평가를 대신하지 않습니다. 필요해 보이면 전문 기관을 안내해 드려요.</dd></div>
+      <div><dt>출판사 정식 검사만 씁니다</dt><dd>인싸이트 등 출판사의 온라인 검사를 쓰고, 검사지를 인쇄하거나 복사해 쓰지 않습니다.</dd></div>
+      <div><dt>개인정보는 1년 뒤 파기합니다</dt><dd>만 14세 미만은 보호자 동의를 받고, 자료는 서비스 종료 후 1년이 지나면 파기합니다.</dd></div>
+      <div><dt>아이가 검사를 싫어해도 괜찮아요</dt><dd>저학년은 보호자 응답형 검사가 중심이라 아이가 직접 풀 문항이 많지 않습니다. 고학년 검사도 대부분 20~40분이면 끝나요.</dd></div>
+      <div><dt>통화 상담은 하지 않습니다</dt><dd>온라인으로만 진행하고, 심화와 프리미엄은 크몽 메시지로 질문하실 수 있어요.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -252,15 +148,14 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>똑심마인드 키즈</b> · 운영 김윤서</p>
-    <p>성인 심리검사, 아이 기질과 부모 양육태도 이해는 <a class="js-main" href="#">똑심마인드</a>에서 만나실 수 있습니다.</p>
-    <p>일상 속 심리학 이야기는 <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">똑심마인드 블로그</a>에서 읽어보실 수 있습니다.</p>
-    <p class="foot-small">본 서비스는 교육적 학습 코칭이며 의학적·임상적 진단이 아닙니다.</p>
+    <p>똑심마인드 키즈, 운영 김윤서</p>
+    <p><a class="js-main" href="#">똑심마인드 (성인 검사, 부모 양육태도)</a> <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a></p>
+    <p class="foot-small">교육적 학습 코칭이며 의학적·임상적 진단이 아닙니다.</p>
   </div>
 </footer>
 
-<script src="js/config.js?v=20261127i"></script>
-<script src="js/main.js?v=20261127i"></script>
-<script src="js/quiz.js?v=20261127i"></script>
+<script src="js/config.js?v=20261229b"></script>
+<script src="js/main.js?v=20261229b"></script>
+<script src="js/quiz.js?v=20261229b"></script>
 </body>
 </html>
