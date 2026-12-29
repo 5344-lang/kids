@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const where = kindText[t.kind]() + (k === 'pat' ? ', 초등 1~2학년은 패키지에 포함' : '');
   el.innerHTML = `
+    <span class="test-pic">${DOODLE(k)}</span>
     <a class="back" href="tests.html">검사 목록</a>
     <h1 class="page-title">${t.name}</h1>
     <p class="en">${t.en}</p>

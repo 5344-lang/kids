@@ -77,9 +77,10 @@ function initNavMenu() {
 /* ---------- 메인 페이지 ---------- */
 function renderPlans() {
   const el = $('#plans'); if (!el) return;
-  el.innerHTML = ['basic', 'deep', 'premium'].map(k => {
+  el.innerHTML = ['basic', 'deep', 'premium'].map((k, i) => {
     const p = C.packages[k];
     return `<article class="plan">
+      <span class="plan-pic">${DOODLE('p' + i)}</span>
       <p class="plan-tag">${p.tag}</p>
       <h3>${p.name}</h3>
       <p class="plan-price">${won(p.price)}</p>
@@ -150,6 +151,11 @@ function wireCalc() {
   });
 }
 
+/* 결과지 장수: 샘플 PDF에서 직접 센 것 (2026-12-29) */
+const RESULT_PAGES = {
+  jtci: '결과지 2쪽과 보고서 6~7쪽', sts: '결과지 14~15쪽', esra: '결과지 10쪽', pat: '결과지 7~8쪽', amt: '결과지 4쪽', mlst: '결과지 7쪽',
+  rs: '결과지 9쪽', kbasc: '결과지 5쪽', blct: '결과지 9쪽', kicsl: '결과지 9쪽', holland: '결과지 6쪽'
+};
 function renderTestCards(el) {
   if (!el) return;
   const order = ['sts', 'jtci', 'esra', 'pat', 'amt', 'mlst', 'rs', 'kbasc', 'blct', 'kicsl', 'holland', 'sct'];
@@ -159,16 +165,17 @@ function renderTestCards(el) {
     const plus = t.kind === 'add' || t.kind === 'career' ? ` +${won(t.price)}` : '';
     const label = (k === 'pat' ? '초등 1~2학년은 패키지 포함, 다른 학년은 추가 검사' : kindLabel[t.kind]) + plus;
     return `<a class="tcard" href="test.html?t=${k}">
-      <span class="tkind">${label}</span>
+      <span class="fig-box">${DOODLE(k)}</span>
       <b>${t.name}</b>
-      <small>${t.target}</small>
-      <p>${t.desc.split('.')[0]}.</p>
-      <span class="tmore">${t.samples.length ? '샘플 결과지 보기' : '자세히 보기'}</span>
+      <p>${t.forWho[0]}</p>
+      <small>${gradeRange(k)}${RESULT_PAGES[k] ? `<br>${RESULT_PAGES[k]}` : ''}</small>
+      <span class="tkind">${label}</span>
     </a>`;
   }).join('');
 }
 
 function initMain() {
+  $$('[data-add]').forEach(e => { e.textContent = `추가하면 +${won(T[e.dataset.add].price)}`; });
   renderPlans();
   renderCalc(); wireCalc();
   $$('[data-tpkg-price]').forEach(e => e.textContent = won(C.teacherPkg.price));
@@ -180,6 +187,7 @@ function initMain() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  $$('[data-fig]').forEach(e => { e.innerHTML = DOODLE(e.dataset.fig); });
   if (typeof PAGE === 'undefined') initMain();
   wireLinks();
   initNavMenu();
