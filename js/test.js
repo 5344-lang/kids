@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const el = document.getElementById('testDetail');
   if (!t) { el.innerHTML = '<h1 class="page-title">검사를 찾을 수 없어요</h1><a class="btn" href="tests.html">검사 목록으로</a>'; return; }
   document.title = `${t.name} | 똑심마인드 키즈`;
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = `${t.name}. ${t.desc} 대상 ${t.target}, 소요 시간 ${t.time}.`;
   const kindText = {
     core: () => k === 'sts' ? `온라인 기본 패키지에 포함 (${won(C.packages.basic.price)})` : `온라인 심화·프리미엄 패키지에 포함 (${won(C.packages.deep.price)}~)`,
     grade: () => `${t.grades.map(gname).join(', ')} 패키지에 포함`,
