@@ -10,6 +10,7 @@
 
 ## 수정하는 곳
 - 가격, 패키지, 검사 정보, 샘플 링크: `js/config.js` 하나만 고치면 됩니다.
+- 신청하기가 여는 크몽 상품: `contactUrl`(학습 습관 검사), `analysisUrl`(결과지 분석)
 - 학년별 패키지 검사: `gradeTest`
 - 단체 할인: `group`
 - JTCI 샘플 PDF: `samples/`

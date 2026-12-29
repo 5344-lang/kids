@@ -5,7 +5,8 @@
 const S = 'https://ssproxy.ucloudbiz.olleh.com/v1/AUTH_be6ec959-1c37-4a8c-948a-ef2ae7ddfb1a/';
 
 const KIDS_CONFIG = {
-  contactUrl: 'https://kmong.com/gig/766983',   // 크몽 상품 링크 (키즈 전용 상품이 생기면 바꿔 주세요)
+  contactUrl:  'https://kmong.com/gig/880684',  // 크몽 '온라인 학습 습관 검사' (패키지 3종, 선생님용)
+  analysisUrl: 'https://kmong.com/gig/880695',  // 크몽 '우리 아이 검사 결과지 해석과 공부 로드맵' (결과지 분석)
   surveyUrl:  'https://forms.gle/eHh23PuRUgN7V9HT7',
   mainSite:   'https://5344-lang.github.io/page/',
 

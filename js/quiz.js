@@ -106,7 +106,7 @@ function resultA() {
     if (e.target.id === 'apply') applyWith(['[똑심마인드 키즈 · 결과지 분석 신청]',
       `학년: ${gname(ana.g)}`, `결과지: ${[...ana.picks].join(', ')}`,
       `패키지: ${tiers[sel]} · ${P[sel].title} (${won(P[sel].price)})`,
-      `학원·공부 로드맵 희망: ${ana.road ? '예' : '아니오'}`].join('\n'));
+      `학원·공부 로드맵 희망: ${ana.road ? '예' : '아니오'}`].join('\n'), C.analysisUrl);
   };
 }
 

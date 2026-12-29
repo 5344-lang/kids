@@ -35,7 +35,7 @@ async function copyText(t) {
     document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
   } catch (e) { return false; }
 }
-async function applyWith(summary) {
+async function applyWith(summary, url = C.contactUrl) {
   const ok = await copyText(summary);
   let m = document.getElementById('applyModal');
   if (!m) { m = document.createElement('div'); m.id = 'applyModal'; m.className = 'modal'; document.body.appendChild(m); }
@@ -49,7 +49,7 @@ async function applyWith(summary) {
     <pre class="modal-text">${summary.replace(/</g, '&lt;')}</pre>
     ${ok ? '<p class="small-note">붙여넣기가 안 되면 이 화면을 캡처해서 보내 주셔도 돼요.</p>' : ''}
     <div class="hero-cta">
-      <a class="btn btn-big" href="${C.contactUrl}" target="_blank" rel="noopener noreferrer">크몽에서 신청하기</a>
+      <a class="btn btn-big" href="${url}" target="_blank" rel="noopener noreferrer">크몽에서 신청하기</a>
       <button class="btn btn-line" data-close>닫기</button>
     </div></div>`;
   m.classList.add('on');
@@ -58,7 +58,8 @@ async function applyWith(summary) {
 
 /* 공통 링크 */
 function wireLinks() {
-  $$('.js-contact').forEach(a => { a.href = C.contactUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  const apply = typeof PAGE !== 'undefined' && PAGE === 'analysis' ? C.analysisUrl : C.contactUrl;   // 결과지 분석 페이지는 해석 상품으로
+  $$('.js-contact').forEach(a => { a.href = apply; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   $$('.js-survey').forEach(a => { a.href = C.surveyUrl || C.contactUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   $$('.js-main').forEach(a => { a.href = C.mainSite; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 }
