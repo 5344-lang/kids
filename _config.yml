@@ -1,0 +1,2 @@
+# 옛 주소(GitHub Pages)에는 이동 페이지만 내보냅니다. 사이트 원본은 site/에 있습니다.
+exclude: [site, tools, README.md]

@@ -1,90 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결과지 분석 | 똑심마인드 키즈</title>
-<meta name="description" content="학교·센터·학원에서 받은 웩슬러, TCI, MLST 결과지를 쉬운 말과 공부 방법으로 풀어 드립니다. 29,000원부터.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23FFD35C'/><circle cx='24' cy='28' r='4' fill='%231E2A44'/><circle cx='40' cy='28' r='4' fill='%231E2A44'/><path d='M22 40 Q32 48 42 40' stroke='%231E2A44' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261229d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>똑심마인드 새 주소로 이동</title>
+<link rel="canonical" href="https://talksimmind.web.app/kids/analysis.html">
+<script>location.replace("https://talksimmind.web.app/kids/analysis.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=https://talksimmind.web.app/kids/analysis.html">
 </head>
-<body>
-
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="index.html"><span class="logo-dot"></span>똑심마인드 <b>키즈</b></a>
-    <nav class="nav-links">
-      <a href="index.html#price">패키지</a>
-      <a href="tests.html">검사 소개</a>
-      <a href="analysis.html">결과지 분석</a>
-      <a href="index.html#group">선생님용</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-sm btn-quiz" href="index.html#reco">맞춤 추천</a>
-      <a class="btn btn-sm js-contact" href="#">신청하기</a>
-      <button class="nav-burger" id="navBurger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-<div class="nav-menu" id="navMenu" hidden>
-  <div class="wrap">
-    <a href="index.html#price">패키지</a>
-    <a href="tests.html">검사 소개</a>
-    <a href="analysis.html">결과지 분석</a>
-    <a href="report.html">해석지 미리보기</a>
-    <a href="index.html#group">학원·선생님용</a>
-    <a class="js-main" href="#">똑심마인드 (아이 기질·부모 양육태도)</a>
-    <a class="btn js-contact nav-menu-cta" href="#">크몽에서 신청하기</a>
-  </div>
-</div>
-
-
-<main id="top">
-<section class="page-head"><div class="wrap">
-  <h1 class="page-title">이미 받은 검사 결과지를 풀어 드려요</h1>
-  <p class="lead">학교·상담센터·학원에서 받은 결과지를 보내 주세요. 점수가 무슨 뜻인지, 공부를 어떻게 도와주면 좋은지 쉬운 말로 정리해 드려요.</p>
-</div></section>
-<section class="price"><div class="wrap">
-  <h2 class="sec-title">가격</h2>
-  <div class="plans" id="anaPlans"></div>
-</div></section>
-<section class="addon"><div class="wrap">
-  <h2 class="sec-title">해석할 수 있는 결과지</h2>
-  <div class="addon-list" id="anaList"></div>
-  <p class="small-note">목록에 없는 결과지는 신청 전에 크몽 메시지로 먼저 물어봐 주세요.</p>
-</div></section>
-<section class="flow"><div class="wrap">
-  <h2 class="sec-title">진행 과정</h2>
-  <ol class="steps">
-    <li><span class="step-pic" data-fig="s1"></span><span class="n">1</span><b>신청·사전 질문지</b><p>아이 학년과 가장 궁금한 점을 적어 주세요.</p></li>
-    <li><span class="step-pic" data-fig="ask"></span><span class="n">2</span><b>결과지 보내기</b><p>사진이나 PDF로 보내 주세요. <b>이름·생년월일·학교·검사기관은 꼭 가려 주세요.</b> 받은 자료는 리포트 전달 후 30일이 지나면 삭제합니다.</p></li>
-    <li><span class="step-pic" data-fig="s2"></span><span class="n">3</span><b>분석</b><p>결과지가 모두 도착한 날부터 3~5일 (주말 제외)</p></li>
-    <li><span class="step-pic" data-fig="s4"></span><span class="n">4</span><b>리포트 PDF</b><p>아이의 강점과 공부 방법을 정리한 리포트를 보내 드려요.</p></li>
-  </ol>
-</div></section>
-<section class="promise"><div class="wrap">
-  <h2 class="sec-title">진단이나 판정은 하지 않아요</h2>
-  <p class="lead">교육적 활용 관점의 해석입니다. 지적장애·ADHD·학습장애·영재 같은 진단이나 판정은 하지 않으며, 결과지에 적힌 검사자 소견을 넘어서는 판단도 하지 않아요. 필요해 보이면 전문 기관을 안내해 드려요.</p>
-</div></section>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p>똑심마인드 키즈, 운영 김윤서</p>
-    <p><a class="js-main" href="#">똑심마인드 (성인 검사, 부모 양육태도)</a> <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a></p>
-    <p class="foot-small">교육적 학습 코칭이며 의학적·임상적 진단이 아닙니다.</p>
-  </div>
-</footer>
-
-<script src="js/config.js?v=20261230b"></script>
-<script src="js/doodles.js?v=20261230a"></script>
-<script>const PAGE="analysis";</script>
-<script src="js/main.js?v=20261230a"></script>
-<script src="js/analysis.js?v=20261230a"></script>
-</body>
+<body><p>똑심마인드 주소가 바뀌었어요. <a href="https://talksimmind.web.app/kids/analysis.html">새 주소로 가기</a></p></body>
 </html>
