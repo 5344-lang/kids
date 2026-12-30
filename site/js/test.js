@@ -33,12 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="dbox"><h3>이럴 때 추천해요</h3><ul>${t.forWho.map(w => `<li>${w}</li>`).join('')}</ul></div>
     </div>
     ${t.note ? `<div class="notice ${k === 'blct' || k === 'kbasc' ? 'warn' : ''}">${t.note}</div>` : ''}
-    <div class="sample-box">
+    ${t.samples.length || k === 'sct' ? `<div class="sample-box">
       <h3>샘플 결과지</h3>
       ${t.samples.length ? `<div class="sample-btns">${t.samples.map(([n, u]) => `<a class="btn btn-line" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</div>
       <p class="small-note">출판사 결과지 샘플입니다. 실제로는 이 결과지와 함께 쉬운 말로 풀어 쓴 종합해석지를 보내 드려요.</p>`
       : `<p class="small-note">SCT는 정해진 결과지 없이, 아이가 쓴 문장을 주제별로 묶어 종합해석지 안에 정리해 드립니다.</p>`}
-    </div>
+    </div>` : ''}
     <div class="hero-cta">
       <a class="btn btn-big" href="index.html#calc">${t.kind === 'add' || t.kind === 'career' ? '이 검사를 더한 금액 보기' : '패키지 구성과 가격 보기'}</a>
     </div>`;
