@@ -122,14 +122,14 @@ h1 { font-size: 2.9rem; line-height: 1.25; margin: 0 0 18px; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--r); }
 .plan { padding: 26px 24px; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
 .plan:first-child { border-left: 0; }
-.plan-tag { margin: 0; color: var(--sub); font-size: .9rem; }
+.plan-tag { margin: 0; color: var(--sub); font-size: .9rem; min-height: 1lh; }
 .plan h3 { font-size: 1.35rem; margin: 2px 0; }
 .plan-pic { display: block; width: 150px; margin: -6px auto 6px -30px; }
 .plan-price { font-size: 2rem; letter-spacing: -.01em; margin: 4px 0 8px; }
 .plan ul { padding-left: 1.1em; margin: 0 0 22px; flex: 1; }
 .plan li { margin-bottom: 6px; font-size: .95rem; }
 .plan-title { margin: 0 0 10px; font-weight: 700; }
-.calc-sub { margin: 4px 0 16px; color: var(--sub); font-size: .95rem; }
+.calc h3.calc-h { margin-bottom: 16px; }
 .calc-grades, .filter { display: flex; gap: 8px; flex-wrap: wrap; }
 .cg { border: 1px solid #B9BFCC; background: #fff; border-radius: var(--r); padding: 8px 14px; min-height: 44px; cursor: pointer; }
 .cg:hover { border-color: var(--ink); }
@@ -264,6 +264,7 @@ a.arow:hover b { text-decoration: underline; }
   .plans, .detail-cols, .addon-list { grid-template-columns: 1fr; }
   .plan { border-left: 0; border-top: 1px solid var(--line); }
   .plan:first-child { border-top: 0; }
+  .plan-tag:empty { display: none; }
   .steps { grid-template-columns: 1fr; gap: 0; }
   .steps li { display: grid; grid-template-columns: 108px auto 1fr; column-gap: 0; align-content: center; padding: 8px 0; }
   .step-pic { grid-row: 1 / 3; margin: 0 14px 0 0; align-self: center; }

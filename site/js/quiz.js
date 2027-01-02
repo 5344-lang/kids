@@ -28,9 +28,9 @@ function stepHave() {
   box().innerHTML = `<h2>이미 받아 둔 검사 결과지가 있나요?</h2>
     <p class="qhint">학교·상담센터·학원에서 받은 웩슬러, TCI, 학습전략검사 결과지 같은 것들이요.</p>
     <div class="qopts">
-      <button class="qopt wide" data-h="no">아니요, 처음이에요<small>검사와 해석을 함께 받기</small></button>
-      <button class="qopt wide" data-h="yes">네, 결과지가 있어요<small>받아 둔 결과지를 쉽게 풀어 받기</small></button>
-      <button class="qopt wide" data-h="both">있지만 새로 검사도 받고 싶어요<small>받은 결과지도 해석할 때 참고해요</small></button>
+      <button class="qopt wide" data-h="no">아니요, 처음이에요</button>
+      <button class="qopt wide" data-h="yes">네, 결과지가 있어요</button>
+      <button class="qopt wide" data-h="both">있지만 새로 검사도 받고 싶어요</button>
     </div>`;
   box().onclick = e => {
     const b = e.target.closest('[data-h]'); if (!b) return;

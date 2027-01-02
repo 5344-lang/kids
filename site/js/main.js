@@ -82,10 +82,9 @@ function renderPlans() {
     const p = C.packages[k];
     return `<article class="plan">
       <span class="plan-pic">${DOODLE('p' + i)}</span>
-      <p class="plan-tag">${p.tag}</p>
+      <p class="plan-tag">${p.tag || ''}</p>
       <h3>${p.name}</h3>
       <p class="plan-price">${won(p.price)}</p>
-      <p class="plan-title">${p.title}</p>
       <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
       <a class="btn js-contact" href="#">신청하기</a>
     </article>`;

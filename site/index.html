@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261229d">
+<link rel="stylesheet" href="css/style.css?v=20270102a">
 </head>
 <body>
 
@@ -58,7 +58,6 @@
     <div class="hero-quiz" id="reco">
       <div class="qbar"><i id="qbar"></i></div>
       <div class="qcard" id="quiz"></div>
-      <p class="small-note">추천은 참고용이에요. 신청 후 사전 설문을 보고 검사를 정합니다.</p>
     </div>
   </div>
 </section>
@@ -68,11 +67,11 @@
   <div class="wrap">
     <h2 class="sec-title">이런 고민에는 이 검사를 씁니다</h2>
     <div class="ccards">
-      <a class="ccard" href="test.html?t=mlst"><span class="fig-box" data-fig="desk"></span><span class="ccard-t"><b>책상에 오래 앉아 있는데 성적이 그대로예요</b><span class="ccard-n">MLST-II 학습전략검사</span><span>공부하는 습관과 방법을 봅니다.</span><small>초등 4학년부터, 패키지에 포함</small></span></a>
-      <a class="ccard" href="test.html?t=amt"><span class="fig-box" data-fig="cant"></span><span class="ccard-t"><b>"난 못해"라는 말을 자주 하고 금방 포기해요</b><span class="ccard-n">AMT 학업동기검사</span><span>공부 자신감과 다시 해 보려는 힘을 봅니다.</span><small>초등학생, 3학년은 패키지에 포함</small></span></a>
-      <a class="ccard" href="test.html?t=pat"><span class="fig-box" data-fig="clash"></span><span class="ccard-t"><b>숙제 시간마다 아이와 부딪혀요</b><span class="ccard-n">PAT-2 부모양육태도검사</span><span>보호자의 지도 방식을 점검합니다.</span><small>초등 1~2학년은 패키지에 포함, <span data-add="pat"></span></small></span></a>
-      <a class="ccard" href="test.html?t=kbasc"><span class="fig-box" data-fig="moods"></span><span class="ccard-t"><b>공부보다 감정이나 행동이 먼저 걱정돼요</b><span class="ccard-n">K·BASC-3 정서·행동 평가</span><span>집중, 감정, 행동을 폭넓게 살핍니다.</span><small>보호자가 응답, <span data-add="kbasc"></span></small></span></a>
-      <a class="ccard" href="analysis.html"><span class="fig-box" data-fig="ask"></span><span class="ccard-t"><b>이미 받은 결과지가 무슨 뜻인지 모르겠어요</b><span class="ccard-n">결과지 분석</span><span>새로 검사하지 않고 풀이만 받습니다.</span><small>29,000원부터</small></span></a>
+      <a class="ccard" href="test.html?t=mlst"><span class="fig-box" data-fig="desk"></span><span class="ccard-t"><b>책상에 오래 앉아 있는데 성적이 그대로예요</b><span class="ccard-n">MLST-II 학습전략검사</span><small>초등 4학년부터, 패키지에 포함</small></span></a>
+      <a class="ccard" href="test.html?t=amt"><span class="fig-box" data-fig="cant"></span><span class="ccard-t"><b>"난 못해"라는 말을 자주 하고 금방 포기해요</b><span class="ccard-n">AMT 학업동기검사</span><small>초등학생, 3학년은 패키지에 포함</small></span></a>
+      <a class="ccard" href="test.html?t=pat"><span class="fig-box" data-fig="clash"></span><span class="ccard-t"><b>숙제 시간마다 아이와 부딪혀요</b><span class="ccard-n">PAT-2 부모양육태도검사</span><small>초등 1~2학년은 패키지에 포함, <span data-add="pat"></span></small></span></a>
+      <a class="ccard" href="test.html?t=kbasc"><span class="fig-box" data-fig="moods"></span><span class="ccard-t"><b>공부보다 감정이나 행동이 먼저 걱정돼요</b><span class="ccard-n">K·BASC-3 정서·행동 평가</span><small>보호자가 응답, <span data-add="kbasc"></span></small></span></a>
+      <a class="ccard" href="analysis.html"><span class="fig-box" data-fig="ask"></span><span class="ccard-t"><b>이미 받은 결과지가 무슨 뜻인지 모르겠어요</b><span class="ccard-n">결과지 분석</span><small>29,000원부터</small></span></a>
       <a class="ccard" href="#group"><span class="fig-box" data-fig="class"></span><span class="ccard-t"><b>학생마다 다르게 지도하고 싶어요</b><span class="ccard-n">선생님용 학습 점검</span><span>학업 검사만 하고 반 요약표를 드립니다.</span><small>학원·공부방·과외 선생님</small></span></a>
     </div>
   </div>
@@ -85,8 +84,7 @@
 
     <div class="calc" id="calc">
       <span id="addon"></span>
-      <h3>학년별 구성과 가격</h3>
-      <p class="calc-sub">학년과 패키지를 고르면 들어가는 검사가 보입니다. 더하고 싶은 검사를 누르면 금액이 바로 바뀌어요.</p>
+      <h3 class="calc-h">학년별 구성과 가격</h3>
       <div class="calc-row"><span>학년</span><div class="calc-grades" id="calcGrades"></div></div>
       <div class="calc-row"><span>패키지</span><div class="calc-grades" id="calcPkgs"></div></div>
       <div class="calc-list" id="calcList"></div>
@@ -102,7 +100,7 @@
     <ol class="steps">
       <li><span class="step-pic" data-fig="s1"></span><span class="n">1</span><b>신청·사전 설문</b><p>휴대폰으로 5분이면 끝나는 체크형 설문에 아이의 평소 모습을 알려 주세요.</p></li>
       <li><span class="step-pic" data-fig="s2"></span><span class="n">2</span><b>검사 확정</b><p>설문을 보고 검사를 최종으로 정합니다. 고르신 구성에서 바뀌면 미리 연락드려요.</p></li>
-      <li><span class="step-pic" data-fig="s3"></span><span class="n">3</span><b>온라인 검사</b><p>검사 링크를 보내 드립니다. 집에서 휴대폰이나 PC로 하시면 됩니다.</p></li>
+      <li><span class="step-pic" data-fig="s3"></span><span class="n">3</span><b>온라인 검사</b></li>
       <li><span class="step-pic" data-fig="s4"></span><span class="n">4</span><b>종합해석지</b><p>검사가 모두 끝나고 3일 안에 결과지 원본과 종합해석지를 PDF로 보내 드립니다. <a href="report.html">해석지 미리보기</a></p></li>
     </ol>
   </div>
@@ -125,7 +123,6 @@
         <ol>
           <li>만 14세 미만 학생은 <b>보호자 동의서</b>가 있어야 검사를 진행할 수 있어요. 동의서 양식을 보내 드리면 학원에서 받아 주세요.</li>
           <li>결과는 학생 지도를 위한 교육 자료로만 써 주세요. 학생·보호자에게도 결과를 함께 보내 드립니다.</li>
-          <li>학업 검사만 하고 기질·정서 검사는 없어요. 입학 전은 ESRA, 초등 1~3학년은 AMT, 4학년 이상은 MLST-II입니다.</li>
           <li>BLCT는 학생이 혼자 풀어야 하는 검사라 실시 환경을 꼭 지켜 주세요.</li>
         </ol>
       </div>
@@ -139,7 +136,7 @@
     <h2 class="sec-title">신청 전에 알아 두실 점</h2>
     <dl class="rows">
       <div><dt>진단이 아니라 교육 자료입니다</dt><dd>의료적 진단이나 임상 심리평가를 대신하지 않습니다. 필요해 보이면 전문 기관을 안내해 드려요.</dd></div>
-      <div><dt>출판사 정식 검사만 씁니다</dt><dd>인싸이트 등 출판사의 온라인 검사를 쓰고, 검사지를 인쇄하거나 복사해 쓰지 않습니다.</dd></div>
+      <div><dt>출판사 정식 검사만 씁니다</dt></div>
       <div><dt>개인정보는 1년 뒤 파기합니다</dt><dd>만 14세 미만은 보호자 동의를 받고, 자료는 서비스 종료 후 1년이 지나면 파기합니다.</dd></div>
       <div><dt>아이가 검사를 싫어해도 괜찮아요</dt><dd>저학년은 보호자 응답형 검사가 중심이라 아이가 직접 풀 문항이 많지 않습니다. 고학년 검사도 대부분 20~40분이면 끝나요.</dd></div>
       <div><dt>통화상담은 진행하지 않습니다</dt><dd>그만큼 가격을 낮추고, 이해하기 쉽도록 자체 해석 보고서를 함께 보내 드려요. 심화와 프리미엄은 크몽 메시지로 질문하실 수 있습니다.</dd></div>
@@ -157,9 +154,9 @@
   </div>
 </footer>
 
-<script src="js/config.js?v=20261230c"></script>
+<script src="js/config.js?v=20270102a"></script>
 <script src="js/doodles.js?v=20261230a"></script>
-<script src="js/main.js?v=20261230a"></script>
-<script src="js/quiz.js?v=20261230a"></script>
+<script src="js/main.js?v=20270102a"></script>
+<script src="js/quiz.js?v=20270102a"></script>
 </body>
 </html>
